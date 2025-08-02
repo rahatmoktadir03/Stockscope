@@ -1,5 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <!-- Primary background and text colors -->
+    <color name="colorPrimary">#1A1A1A</color> <!-- Dark background, almost black -->
+    <color name="colorPrimaryDark">#121212</color> <!-- Even darker for status bar if needed -->
+    <color name="colorAccent">#00C853</color> <!-- A vibrant green for accents (e.g., positive changes) -->
+    <color name="textColorPrimary">#FFFFFF</color> <!-- White for main text -->
+    <color name="textColorSecondary">#B0B0B0</color> <!-- Light gray for secondary text -->
+
+    <!-- Specific colors for stock price changes -->
+    <color name="positiveGreen">#00C853</color> <!-- Bright green for positive changes -->
+    <color name="negativeRed">#FF3D00</color> <!-- Bright red for negative changes -->
+
+    <!-- Card and input field backgrounds -->
+    <color name="cardBackground">#2C2C2C</color> <!-- Slightly lighter dark gray for cards/sections -->
+    <color name="searchBarBackground">#3A3A3A</color> <!-- A bit lighter for the search bar -->
+    <color name="dividerColor">#4A4A4A</color> <!-- For subtle dividers -->
 </resources>
