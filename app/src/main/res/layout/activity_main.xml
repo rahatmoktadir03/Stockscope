@@ -6,7 +6,6 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:id="@+id/main"
     android:background="@color/colorPrimary"
     tools:context=".MainActivity">
 
@@ -118,10 +117,10 @@
             android:layout_marginEnd="8dp"
             android:contentDescription="Search"
             android:src="@android:drawable/ic_search_category_default"
-            android:tint="@color/textColorSecondary"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/textColorSecondary" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -158,10 +157,10 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Edit Watchlist"
             android:src="@android:drawable/ic_menu_edit"
-            android:tint="@color/textColorSecondary"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/textColorSecondary" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 

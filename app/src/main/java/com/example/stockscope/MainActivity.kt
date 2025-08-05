@@ -26,15 +26,15 @@ import org.json.JSONObject
 
 // Data class that holds the specific data for TWELVE DATA API (for the watchlist RecyclerView)
 data class StockData(
-    val symbol: String,
-    val name: String,
-    val price: String,
-    val change: String
+    val symbol: String, // Symbol like NVDA standing for nvidia
+    val name: String, // Name of stock like above example
+    val price: String, // The price at the end of the day
+    val change: String // Price of stock change over time
 )
 
 class MainActivity : AppCompatActivity() {
 
-    // Watchlist Section Properties
+    // --- Watchlist Section Properties ---
     private lateinit var rvStocks: RecyclerView
     private lateinit var adapter: StockAdapter
     private lateinit var stocks: MutableList<StockData>
@@ -42,10 +42,10 @@ class MainActivity : AppCompatActivity() {
     // API key for TwelveData API (for watchlist).
     private val twelveDataApiKey = "ENTER_THE_API_KEY"
     // The list of stocks/tickers to query for the watchlist
-    private val watchlistTickers = listOf("AMD", "PLTR", "AAPL", "NVDA", "GOOGL", "MSFT", "AMZN", "TSLA")
+    private val watchlistTickers = listOf("GOOGL", "AMZN", "META", "MSFT", "HOOD", "ADBE", "NFLX", "AMD")
 
 
-    // Trending Stocks Section Properties
+    // --- Trending Stocks Section Properties ---
     private lateinit var trendingStock1Ticker: TextView
     private lateinit var trendingStock1CompanyName: TextView
     private lateinit var trendingStock1Price: TextView
@@ -69,7 +69,7 @@ class MainActivity : AppCompatActivity() {
         override fun run() {
             fetchAndDisplayTrendingStocks()
             // Reschedule the runnable to run again after 1 second
-            trendingUpdateHandler.postDelayed(this, 1 * 1000L)
+            trendingUpdateHandler.postDelayed(this, 1 * 1000L) // 1 second in milliseconds
         }
     }
 
@@ -85,7 +85,7 @@ class MainActivity : AppCompatActivity() {
             insets
         }
 
-        // Initialize Watchlist UI and Data
+        // --- Initialize Watchlist UI and Data ---
         stocks = mutableListOf()
         rvStocks = findViewById(R.id.watchlist_recycler_view)
         rvStocks.layoutManager = LinearLayoutManager(this)
@@ -94,7 +94,7 @@ class MainActivity : AppCompatActivity() {
         rvStocks.adapter = adapter
         fetchWatchlistStocks() // Call to fetch watchlist data
 
-        // Initialize Trending Stocks UI
+        // --- Initialize Trending Stocks UI ---
         val trendingStock1Container = findViewById<ConstraintLayout>(R.id.trending_stock_1)
         trendingStock1Ticker = trendingStock1Container.findViewById(R.id.trending_stock_ticker)
         trendingStock1CompanyName = trendingStock1Container.findViewById(R.id.trending_company_name)
@@ -140,7 +140,7 @@ class MainActivity : AppCompatActivity() {
 
                     val response = client.newCall(request).execute()
                     if (response.isSuccessful) {
-                        val jsonString = response.body!!.string()
+                        val jsonString = response.body()!!.string()
                         val json = JSONObject(jsonString)
 
                         if (json.has("symbol")) {
@@ -155,7 +155,7 @@ class MainActivity : AppCompatActivity() {
                             Log.e("TwelveDataAPI", "No 'symbol' key in JSON for $ticker: $jsonString")
                         }
                     } else {
-                        Log.e("TwelveDataAPI", "Failed to get quote for $ticker. Code: ${response.code}, Message: ${response.message}")
+                        Log.e("TwelveDataAPI", "Failed to get quote for $ticker. Code: ${response.code()}, Message: ${response.message()}")
                     }
                 } catch (e: Exception) {
                     Log.e("TwelveDataAPI", "Error fetching watchlist stock $ticker: ${e.message}", e)
