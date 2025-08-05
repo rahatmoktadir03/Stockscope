@@ -1,11 +1,19 @@
+package com.example.stockscope
+
+import android.annotation.SuppressLint
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+
 class StockAdapter: RecyclerView.Adapter<StockAdapter.ViewHolder>() {
-  //inner <...> depends on the data model/ data class name used  
-  private val stocks: mutableListOf<StockData>
+    private val stocks = mutableListOf<StockData>()
 
     class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         val ticker: TextView = itemView.findViewById(R.id.stock_ticker)
         val company: TextView = itemView.findViewById(R.id.company_name)
-        val price: TextView = itemView.findViewById(R.id.stock_price)
+        val close: TextView = itemView.findViewById(R.id.stock_price)
         val change: TextView = itemView.findViewById(R.id.stock_change)
     }
 
@@ -24,8 +32,14 @@ class StockAdapter: RecyclerView.Adapter<StockAdapter.ViewHolder>() {
 
         holder.ticker.text = stock.symbol
         holder.company.text = stock.name
-        holder.price.text = "$${stock.close}"
-        holder.change.text = "$${stock.change}"
+        holder.close.text = "$${stock.price}"
+        holder.change.text = "${stock.change}%"
     }
-}
 
+    fun updateStocks(newStocks: List<StockData>) {
+        stocks.clear()
+        stocks.addAll(newStocks)
+        notifyDataSetChanged()
+    }
+
+}
