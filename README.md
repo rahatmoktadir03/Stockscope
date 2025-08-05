@@ -38,7 +38,7 @@ The following EXTRA features are implemented:
 - [ ] List anything else that you added to improve your submission!
 
 ## Two gifs
-<img src='https://imgur.com/a/GcIPVsE.gif' title='Video Demo' width='' alt='Video Demo' />
+<img src='![Demo](https://imgur.com/a/GcIPVsE)' title='Video Demo' width='' alt='Video Demo' />
 
 ## 🎥 Demo Video
 
