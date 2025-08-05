@@ -37,9 +37,13 @@ The following EXTRA features are implemented:
 
 - [ ] List anything else that you added to improve your submission!
 
+## Two gifs
+<img src='https://imgur.com/a/GcIPVsE' title='Video Demo' width='' alt='Video Demo' />
+
 ## 🎥 Demo Video
 
 Here's a video that demos all of the app's implemented features:
+
 
 <img src='http://i.imgur.com/link/to/your/gif/file.gif' title='Video Demo' width='' alt='Video Demo' />
 
