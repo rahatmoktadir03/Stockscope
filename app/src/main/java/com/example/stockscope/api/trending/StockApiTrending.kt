@@ -7,11 +7,6 @@ import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.GET
 import retrofit2.http.Query
 
-// Import the TrendingStock data class from its new separate file
-import com.example.stockscope.api.trending.TrendingStock
-
-
-// --- Data Models ---
 
 /**
  * Data class to hold the stock quote response from Finnhub API.
@@ -26,9 +21,6 @@ data class FinnhubQuote(
     @SerializedName("t") val timestamp: Long            // Timestamp
 )
 
-// The TrendingStock data class definition has been moved to its own file.
-
-// --- Retrofit API Interface ---
 
 /**
  * Retrofit interface for Finnhub API calls.
@@ -38,32 +30,24 @@ interface FinnhubApiService {
     @GET("quote")
     suspend fun getStockQuote(
         @Query("symbol") symbol: String,
-        @Query("token") apiKey: String // Your Finnhub API key
+        @Query("token") apiKey: String
     ): Response<FinnhubQuote>
 }
 
-// --- Stock API Manager ---
-
-/**
- * Manages all stock-related API calls and data processing for the app.
- * Provides a centralized way to fetch trending stock data.
- */
+// Stock API Manager
 object StockApiTrending {
 
     // Base URL for the Finnhub API
     private const val BASE_URL = "https://finnhub.io/api/v1/"
 
-    // Lazy initialization of Retrofit service instance
     private val finnhubApiService: FinnhubApiService by lazy {
         Retrofit.Builder()
             .baseUrl(BASE_URL)
-            .addConverterFactory(GsonConverterFactory.create()) // Use Gson for JSON parsing
+            .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(FinnhubApiService::class.java)
     }
 
-    // IMPORTANT: Replace with your actual Finnhub API Key
-    // You should ideally store this securely, e.g., in local.properties and retrieve it via BuildConfig
     private const val FINNHUB_API_KEY = "INPUT_API_KEY_HERE"
 
     /**
