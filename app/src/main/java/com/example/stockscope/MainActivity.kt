@@ -40,7 +40,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var stocks: MutableList<StockData>
 
     // API key for TwelveData API (for watchlist).
-    private val twelveDataApiKey = "ENTER_THE_API_KEY"
+    private val twelveDataApiKey = "ENTER_API_KEY_HERE"
     // The list of stocks/tickers to query for the watchlist
     private val watchlistTickers = listOf("GOOGL", "AMZN", "META", "MSFT", "HOOD", "ADBE", "NFLX", "AMD")
 

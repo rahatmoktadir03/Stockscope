@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import androidx.core.content.ContextCompat
 
 class StockAdapter: RecyclerView.Adapter<StockAdapter.ViewHolder>() {
     private val stocks = mutableListOf<StockData>()
@@ -32,9 +33,26 @@ class StockAdapter: RecyclerView.Adapter<StockAdapter.ViewHolder>() {
 
         holder.ticker.text = stock.symbol
         holder.company.text = stock.name
-        holder.close.text = "$${stock.price}"
-        holder.change.text = "${stock.change}%"
+
+        val price = stock.price.toDoubleOrNull() ?: 0.0
+        holder.close.text = "$${String.format("%.2f", price)}"
+
+        val changeValue = stock.change.toDoubleOrNull() ?: 0.0
+        val changeText = if (changeValue >= 0) {
+            "+${String.format("%.2f", changeValue)}%"
+        } else {
+            "${String.format("%.2f", changeValue)}%"
+        }
+        holder.change.text = changeText
+
+        val colorRes = if (changeValue >= 0) {
+            R.color.positiveGreen
+        } else {
+            R.color.negativeRed
+        }
+        holder.change.setTextColor(ContextCompat.getColor(holder.itemView.context, colorRes))
     }
+
 
     fun update(newStocks: List<StockData>) {
         stocks.clear()
