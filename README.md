@@ -6,8 +6,9 @@ Submitted by:
 - **Alfred Siby Cyriac**
 - **Rafi Solaman**
 - **Kai Xing Sze**
+- **Rahat Moktadir**
 
-Time spent: **X** hours spent in total
+Time spent: **20** hours spent in total
 
 ## Summary
 
