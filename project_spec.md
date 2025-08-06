@@ -77,5 +77,6 @@ FinnHub API
 <img src='https://i.imgur.com/4UirHMB.gif' title='Video Demo' width='' alt='Video Demo' width="500" height="600" />
 
 -Trending Stock Feature
+
 <img src='https://i.imgur.com/OnQGcCs.gif' title='Video Demo' width='' alt='Video Demo' />
 
