@@ -26,12 +26,12 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
 
-
+// Data class that holds the specific data for TWELVE DATA API (for the watchlist RecyclerView)
 data class StockData(
-    val symbol: String,
-    val name: String,
-    val price: String,
-    val change: String
+    val symbol: String, // Symbol like NVDA standing for nvidia
+    val name: String, // Name of stock like above example
+    val price: String, // The price at the end of the day
+    val change: String // Price of stock change over time
 )
 
 class MainActivity : AppCompatActivity() {
@@ -41,10 +41,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: StockAdapter
     private lateinit var searchEditText: EditText
 
-    // API key for TwelveData API (for watchlist).
-    private val twelveDataApiKey = "ENTER_THE_API_KEY"
+    private val twelveDataApiKey = "ENTER_API_KEY"
+    // The list of stocks/tickers to query for the watchlist
     private val watchlistTickers = listOf("GOOGL", "AMZN", "META", "MSFT", "HOOD", "ADBE", "NFLX", "AMD")
-
 
     // --- Trending Stocks Section Properties ---
     private lateinit var trendingStock1Ticker: TextView
@@ -69,10 +68,10 @@ class MainActivity : AppCompatActivity() {
     private val updateTrendingStockRunnable = object : Runnable {
         override fun run() {
             fetchAndDisplayTrendingStocks()
+            // Update every 60 seconds for trending stocks
             trendingUpdateHandler.postDelayed(this, 60 * 1000L)
         }
     }
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -90,7 +89,7 @@ class MainActivity : AppCompatActivity() {
         rvStocks.layoutManager = LinearLayoutManager(this)
         adapter = StockAdapter()
         rvStocks.adapter = adapter
-        fetchWatchlistStocks()
+        fetchWatchlistStocks() // Call to fetch watchlist data
 
         // --- Initialize Search Bar ---
         searchEditText = findViewById(R.id.search_edit_text)
@@ -105,7 +104,6 @@ class MainActivity : AppCompatActivity() {
             override fun afterTextChanged(s: Editable?) {
             }
         })
-
 
         // --- Initialize Trending Stocks UI ---
         val trendingStock1Container = findViewById<ConstraintLayout>(R.id.trending_stock_1)
@@ -129,20 +127,25 @@ class MainActivity : AppCompatActivity() {
 
     override fun onStart() {
         super.onStart()
+        // Start the periodic updates for trending stocks when the activity becomes visible
         trendingUpdateHandler.post(updateTrendingStockRunnable)
     }
 
     override fun onStop() {
         super.onStop()
+        // Stop the periodic updates for trending stocks when the activity is no longer visible
         trendingUpdateHandler.removeCallbacks(updateTrendingStockRunnable)
     }
 
+    /**
+     * Fetches stock data for the watchlist using the TwelveData API.
+     */
     private fun fetchWatchlistStocks() {
         CoroutineScope(Dispatchers.IO).launch {
             val client = OkHttpClient()
             val stockList = mutableListOf<StockData>()
 
-            if (twelveDataApiKey == "ENTER_THE_API_KEY" || twelveDataApiKey.isBlank()) {
+            if (twelveDataApiKey == "ENTER_API_KEY_HERE" || twelveDataApiKey.isBlank()) {
                 Log.e("TwelveDataAPI", "API Key for TwelveData is not set. Please set it in MainActivity.")
                 withContext(Dispatchers.Main) {
                 }
@@ -153,10 +156,10 @@ class MainActivity : AppCompatActivity() {
                 try {
                     val url = "https://api.twelvedata.com/quote?symbol=$ticker&apikey=$twelveDataApiKey"
                     val request = Request.Builder().url(url).build()
-                    Log.d("TwelveDataAPI", "Requesting URL: $url") // Log the URL
+                    Log.d("TwelveDataAPI", "Requesting URL: $url")
 
                     val response = client.newCall(request).execute()
-                    val responseBodyString = response.body?.string() // Read body once
+                    val responseBodyString = response.body()?.string()
 
                     if (response.isSuccessful && responseBodyString != null) {
                         Log.d("TwelveDataAPI", "Response for $ticker: $responseBodyString")
@@ -186,6 +189,10 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Fetches real-time stock quotes for the specified trending stocks (NVIDIA, Apple, Tesla)
+     * using the StockApiTrending and updates the UI.
+     */
     private fun fetchAndDisplayTrendingStocks() {
         lifecycleScope.launch {
             val trendingStocks = StockApiTrending.getTrendingStocksData()
@@ -215,6 +222,15 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Updates the UI elements for a single trending stock item.
+     *
+     * @param tickerTv TextView for the stock ticker symbol.
+     * @param companyNameTv TextView for the full company name.
+     * @param priceTv TextView for the current stock price.
+     * @param changeTv TextView for the daily price and percentage change.
+     * @param trendingStock The [TrendingStock] data object containing the processed stock information.
+     */
     private fun updateTrendingStockUI(
         tickerTv: TextView,
         companyNameTv: TextView,
