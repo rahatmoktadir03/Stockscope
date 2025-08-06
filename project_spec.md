@@ -73,7 +73,8 @@ FinnHub API
 
 ## Two gifs of build
 -Recycler View Feature
-<img src='https://i.imgur.com/4UirHMB.gif' title='Video Demo' width='' alt='Video Demo' />
+
+<img src='https://i.imgur.com/4UirHMB.gif' title='Video Demo' width='' alt='Video Demo' width="300" height="400" />
 
 -Trending Stock Feature
 <img src='https://i.imgur.com/OnQGcCs.gif' title='Video Demo' width='' alt='Video Demo' />
