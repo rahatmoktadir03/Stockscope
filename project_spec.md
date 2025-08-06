@@ -34,7 +34,8 @@ StockScope is a stock tracking mobile application. The app pulls data from finan
 - **Dark Mode**: Alternative UI theme for better viewing in low-light conditions
 
 ### API Selection
-Alpha Vantage API
+Twelve Data API
+FinnHub API
 **Purpose**: Real-time stock market data
 **Information Used**:
 - Current stock prices
@@ -68,4 +69,7 @@ Alpha Vantage API
 
 ## Future Enhancements
 - Push notifications 
-- User selected custom watchlist 
+- User selected custom watchlist
+
+## Two gifs of build
+<img src='https://i.imgur.com/4UirHMB.gif' title='Video Demo' width='' alt='Video Demo' />
