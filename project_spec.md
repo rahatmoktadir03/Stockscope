@@ -72,4 +72,9 @@ FinnHub API
 - User selected custom watchlist
 
 ## Two gifs of build
+-Recycler View Feature
 <img src='https://i.imgur.com/4UirHMB.gif' title='Video Demo' width='' alt='Video Demo' />
+
+-Trending Stock Feature
+<img src='https://i.imgur.com/OnQGcCs.gif' title='Video Demo' width='' alt='Video Demo' />
+
