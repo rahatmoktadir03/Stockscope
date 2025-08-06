@@ -40,7 +40,11 @@ The following EXTRA features are implemented:
 
 
 ## 🎥 Demo Video
-
+<div>
+    <a href="https://www.loom.com/share/16f9c363f42d4ca3bb4753ddd6ce77c4">
+      <img style="max-width:300px;" src="https://cdn.loom.com/sessions/thumbnails/16f9c363f42d4ca3bb4753ddd6ce77c4-e674cb0e3935cb45-full-play.gif">
+    </a>
+  </div>
 Here's a video that demos all of the app's implemented features:
 
 
