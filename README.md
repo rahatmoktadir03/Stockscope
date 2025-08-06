@@ -51,7 +51,7 @@ Here's a video that demos all of the app's implemented features:
 <img src='http://i.imgur.com/link/to/your/gif/file.gif' title='Video Demo' width='' alt='Video Demo' />
 
 --Gif of of features 
-<img src='https://i.imgur.com/8uDeKU1.gif' title='Video Demo' width='' alt='Video Demo' />
+<img src='https://i.imgur.com/8uDeKU1.gif' title='Video Demo' width='' alt='Video Demo' width=400 height =600 />
 
 
 VIDEO created with **your chosen video tool**
